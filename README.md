@@ -3,13 +3,13 @@
 **Designed & Developed by Mohd Umair**  
 **Roll No. 2601010039**
 
-[Open SkillSwap on GitHub Pages](https://mohdumair015.github.io/skillswap-studio/) · [Exam demonstration](DEMO.md) · [AI development reflection](REFLECTION.md)
+[Open SkillSwap on GitHub Pages](https://mohdumair015.github.io/SkillSwap/) · [Exam demonstration](DEMO.md) · [AI development reflection](REFLECTION.md)
 
 Students exchange skills using time credits. Each member begins with 10. Try booking Python Fundamentals as Noah, then switch to Zoya to complete a teaching session. The seven demo members share one browser's records. No sign-in, payment, server, API key or 3D editor is required.
 
 ![Discovery in Chrome, showing the open book above a waterfront staircase](docs/discovery.webp)
 
-| [Wallet](https://mohdumair015.github.io/skillswap-studio/#/wallet) | [Mentor Desk](https://mohdumair015.github.io/skillswap-studio/#/mentor) |
+| [Wallet](https://mohdumair015.github.io/SkillSwap/#/wallet) | [Mentor Desk](https://mohdumair015.github.io/SkillSwap/#/mentor) |
 | --- | --- |
 | ![Embossed SkillSwap time credit](docs/wallet.webp) | ![Studio with books and an armillary](docs/mentor.webp) |
 
@@ -20,7 +20,7 @@ Students exchange skills using time credits. Each member begins with 10. Try boo
 - Find 20 seeded skills across eight categories. Combine title or mentor search with category, level and cost or rating order. Save favourites and discover related categories.
 - Choose an open slot and preview its cost. The rules prevent self-booking, occupied or past slots, unaffordable sessions, overlapping learner sessions and a fourth active booking.
 - Review the wallet, running balance, bookings, earnings, refunds and system-wide credit breakdown. Filter the ledger or export it to CSV.
-- Use [My Sessions](https://mohdumair015.github.io/skillswap-studio/#/sessions) to inspect a calendar, cancel with a refund preview and leave one rating per completed booking.
+- Use [My Sessions](https://mohdumair015.github.io/SkillSwap/#/sessions) to inspect a calendar, cancel with a refund preview and leave one rating per completed booking.
 - Publish offers with future slots, manage incoming lessons and complete a started lesson to earn credits. See milestones and the mentor ranking.
 - Change demo member or theme, refresh to resume, or confirm Reset demo data in the avatar menu.
 
@@ -39,7 +39,7 @@ bun install --frozen-lockfile
 bun run dev --port 5174
 ```
 
-Open [the development site](http://localhost:5174/skillswap-studio/). For the deployable application run the following commands.
+Open [the development site](http://localhost:5174/SkillSwap/). For the deployable application run the following commands.
 
 ```sh
 bun run test
@@ -53,7 +53,7 @@ With Chrome installed, run the following from a second terminal. Pass the public
 
 ```sh
 for mode in learner mentor mobile fallback; do
-  node qa/smoke.mjs http://localhost:4174/skillswap-studio/ art/build/qa "$mode" || exit 1
+  node qa/smoke.mjs http://localhost:4174/SkillSwap/ art/build/qa "$mode" || exit 1
 done
 ```
 
@@ -61,7 +61,7 @@ The 33 automated tests passed. TypeScript and the production build passed. ESLin
 
 ## GitHub Pages
 
-The public repository uses Settings → Pages → GitHub Actions. The [workflow](.github/workflows/pages.yml) installs from the frozen lockfile, tests, type-checks, builds and deploys dist through the official Pages actions on pushes to main or manual dispatch. Vite uses /skillswap-studio/ as the base. Refreshes use hashes and need no server rewrites. Keep the Lovable synchronization instructions in AGENTS.md intact.
+The public repository uses Settings → Pages → GitHub Actions. The [workflow](.github/workflows/pages.yml) installs from the frozen lockfile, tests, type-checks, builds and deploys dist through the official Pages actions on pushes to main or manual dispatch. Vite uses /SkillSwap/ as the base. Refreshes use hashes and need no server rewrites. Keep the Lovable synchronization instructions in AGENTS.md intact.
 
 ## Production tools and scope
 

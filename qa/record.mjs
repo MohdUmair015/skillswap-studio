@@ -7,7 +7,7 @@ try {
   const viewport = { width: 1280, height: 800 };
   const p = await browser.newPage({ viewport, recordVideo: { dir, size: viewport } });
   const video = p.video();
-  await p.goto(process.argv[2] || "http://localhost:4174/skillswap-studio/");
+  await p.goto(process.argv[2] || "http://localhost:4174/SkillSwap/");
   await p.waitForSelector("[data-renderer=live]");
   await p.waitForTimeout(1500);
   await p.mouse.move(780, 435, { steps: 32 });

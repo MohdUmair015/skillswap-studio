@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "tanstack_start_ts",
+      "name": "skillswap",
       "dependencies": {
         "@fontsource-variable/manrope": "^5.3.2",
         "@fontsource/bodoni-moda": "^5.3.1",

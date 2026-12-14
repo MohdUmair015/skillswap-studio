@@ -5,10 +5,10 @@ Read the exam PDF and inspected the approved JPG locally in Downloads. Bun 1.4.5
 Next replace server build with Vite SPA and hash router. Then build the Blender waterfront per DESIGN.md and replace the hero, reconcile seed slot IDs and dates, test all views, publish and verify. Pages currently serves raw main. Preserve AGENTS.md and published history.
 
 ## Static deployment
-Vite generates the route tree and splits routes. Hash history, subpath-aware HTML and CI in .github/workflows/pages.yml replace Nitro. Local build, typecheck and 15 tests passed. Preview at http://localhost:4174/skillswap-studio/. Verify deployment before claiming it live. Creative work follows.
+Vite generates the route tree and splits routes. Hash history, subpath-aware HTML and CI in .github/workflows/pages.yml replace Nitro. Local build, typecheck and 15 tests passed. Preview at http://localhost:4174/SkillSwap/. Verify deployment before claiming it live. Creative work follows.
 
 ## Production art
-Pages Actions run 49256166109 succeeded and public HTML references /skillswap-studio/assets/. Baseline still has old art. Blender scripts in art/ construct the page installation, armillary, reeded two-sided medal, drafting equipment and coast. Run /Applications/Blender.app/Contents/MacOS/Blender -b -t 6 --python-exit-code 1 -P art/atlas.py then sh art/pack.sh. Regenerates ignored art/build/atlas.blend, raw exports and three Cycles previews. Inspected all three. Widened first framing to show more water, adjusted tilt and stairs. Next integrate the live camera, water, metal, scene loading, fallback and functional UI.
+Pages Actions run 49256166109 succeeded, and the public HTML referenced assets under the project path used at the time. Baseline still has old art. Blender scripts in art/ construct the page installation, armillary, reeded two-sided medal, drafting equipment and coast. Run /Applications/Blender.app/Contents/MacOS/Blender -b -t 6 --python-exit-code 1 -P art/atlas.py then sh art/pack.sh. Regenerates ignored art/build/atlas.blend, raw exports and three Cycles previews. Inspected all three. Widened first framing to show more water, adjusted tilt and stairs. Next integrate the live camera, water, metal, scene loading, fallback and functional UI.
 
 ## Live integration
 One lazy Three.js renderer in AppShell, three Meshopt models, reflected water, shadow map, vertex contact shading, responsive views, route posters and eight Cycles category renders integrated. art/collections.py renders eight thumbnails. Convert with cwebp -q 85. Run node art/posters.mjs with dev server at localhost:5174 to capture eight orientation-specific stills. Chrome rendered all four routes. Adjusted environment intensity after seeing washed-out shading, moved Journey past the foreground column and fixed clipping in the mobile booking grid. Local build, typecheck and original 15 tests pass. Formatting lint pending. Next reconcile seed chronology and holds, exercise the UI and push verified changes.
@@ -21,7 +21,7 @@ Final local preview passed desktop, mobile and fallback modes of qa/smoke.mjs, i
 
 ## Public verification · 14 December 2026
 
-**Deployed and checked.** [Public Pages site](https://mohdumair015.github.io/skillswap-studio/) and [successful deployment of application revision 5e5c154](https://github.com/MohdUmair015/skillswap-studio/actions/runs/49259991294). The rendered Vite entry is index-Bvt0qqjZ.js. All four Playwright modes passed independently against the public URL without authentication. An earlier long Chrome automation session closed during the run. The learner, mentor, mobile and fallback checks now run independently for repeatability. Verified the booking ID, 10 → 7, member switch, full and partial refunds, valid completion, single rating, multi-slot offer, filters, persistence, CSV download, reset, keyboard token movement, route refresh, reduced motion and a WebGL-disabled purchase. Screenshot evidence is in docs and the local art/build/prod folder. Recorded 14.4 seconds of public navigation and token rotation in art/build/SkillSwap-tour.webm.
+**Deployed and checked.** [Public Pages site](https://mohdumair015.github.io/SkillSwap/) and [successful deployment of application revision 5e5c154](https://github.com/MohdUmair015/SkillSwap/actions/runs/49259991294). That release used the Vite entry index-Bvt0qqjZ.js. All four Playwright modes passed independently against the public URL without authentication. An earlier long Chrome automation session closed during the run. The learner, mentor, mobile and fallback checks now run independently for repeatability. Verified the booking ID, 10 → 7, member switch, full and partial refunds, valid completion, single rating, multi-slot offer, filters, persistence, CSV download, reset, keyboard token movement, route refresh, reduced motion and a WebGL-disabled purchase. Screenshot evidence is in docs and the local art/build/prod folder. Recorded 14.4 seconds of public navigation and token rotation in art/build/SkillSwap-tour.webm.
 
 No outstanding deployment blocker. The build is static. Simultaneous tabs, accounts, external messaging and device sync are outside this demo. Hardware performance on physical phones was not tested. The demo can be aged or reset, so use a private window for a clean evaluation. No form was submitted. A separate private note is excluded from this repository.
 
@@ -46,7 +46,7 @@ In a second terminal run the following.
 node art/posters.mjs
 bun run test && bun run typecheck && bun run lint && bun run build
 bunx playwright-core install ffmpeg
-node qa/record.mjs https://mohdumair015.github.io/skillswap-studio/
+node qa/record.mjs https://mohdumair015.github.io/SkillSwap/
 ```
 
 Chrome is installed at /Applications/Google Chrome.app. CI uses the checked-in GLBs and WebPs without Blender, glTF Transform or cwebp. Read README for the preview and smoke commands. On future changes regenerate the affected assets, rerun the browser modes, push without rewriting history and check the newest Pages run. See DEMO.md and REFLECTION.md for presentation notes.
