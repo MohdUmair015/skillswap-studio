@@ -60,3 +60,5 @@ No mandatory brief module is intentionally stubbed. Real multi-user synchronisat
 - No cross-device state or real mentor/learner messaging exists.
 - Previously persisted seed slots age naturally and can become past; Reset Demo regenerates relative availability.
 - GPU frame rate and real-device graphics drivers cannot be guaranteed by software-rendered sandbox verification.
+
+See HANDOFF.md for the migration log and original renderer diagnosis.
