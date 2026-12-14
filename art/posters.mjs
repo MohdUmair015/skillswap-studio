@@ -1,6 +1,6 @@
 import { chromium } from "playwright-core";
 import { execFileSync } from "node:child_process";
-const base = process.argv[2] || "http://localhost:5174/SkillSwap/";
+const base = process.argv[2] || "http://localhost:5174/skillswap-studio/";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const mobile of [false, true]) {

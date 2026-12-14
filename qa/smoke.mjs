@@ -2,7 +2,7 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
-const base = process.argv[2] || "http://localhost:4174/SkillSwap/";
+const base = process.argv[2] || "http://localhost:4174/skillswap-studio/";
 const out = process.argv[3] || "art/build/qa";
 mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ channel: "chrome" });

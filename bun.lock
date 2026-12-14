@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "skillswap",
+      "name": "skillswap-studio",
       "dependencies": {
         "@fontsource-variable/manrope": "^5.3.2",
         "@fontsource/bodoni-moda": "^5.3.1",
