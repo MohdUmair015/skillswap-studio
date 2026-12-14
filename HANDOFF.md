@@ -6,3 +6,6 @@ Next replace server build with Vite SPA and hash router. Then build the Blender 
 
 ## Static deployment
 Vite generates the route tree and splits routes. Hash history, subpath-aware HTML and CI in .github/workflows/pages.yml replace Nitro. Local build, typecheck and 15 tests passed. Preview at http://localhost:4174/skillswap-studio/. Verify deployment before claiming it live. Creative work follows.
+
+## Production art
+Pages Actions run 49256166109 succeeded and public HTML references /skillswap-studio/assets/. Baseline still has old art. Blender scripts in art/ construct the page installation, armillary, reeded two-sided medal, drafting equipment and coast. Run /Applications/Blender.app/Contents/MacOS/Blender -b -t 6 --python-exit-code 1 -P art/atlas.py then sh art/pack.sh. Regenerates ignored art/build/atlas.blend, raw exports and three Cycles previews. Inspected all three. Widened first framing to show more water, adjusted tilt and stairs. Next integrate the live camera, water, metal, scene loading, fallback and functional UI.
