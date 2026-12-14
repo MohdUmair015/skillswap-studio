@@ -79,11 +79,12 @@ async function book() {
     .waitFor();
   assert.equal((await state()).ledger.at(-1).amount, -3);
   await click("View My Sessions");
+  await el(".sessiontabs").waitFor();
   await el("article").filter({ hasText: "Python Fundamentals" }).first().waitFor();
 }
 const mode = process.argv[4] || "all";
 try {
-  if (mode === "all" || mode === "desktop") {
+  if (["all", "desktop", "learner"].includes(mode)) {
     await context();
     await p.goto(base);
     await live();
@@ -147,6 +148,13 @@ try {
     console.log(
       "PASS filters, fully booked, purchase, calendar, persistent canvas, wallet drag, CSV, reload, full refund",
     );
+    await p.close();
+    assert.deepEqual(errors, []);
+  }
+  if (["all", "desktop", "mentor"].includes(mode)) {
+    await context();
+    await p.goto(base + "#/sessions");
+    await live();
     await member("Zoya Rahman");
     await btn("Cancel session");
     await btn("Confirm cancellation");

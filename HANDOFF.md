@@ -18,3 +18,35 @@ Noah is the fresh 10-credit default. Maya still has three bookings. Zoya has a 3
 
 ## Production candidate
 Final local preview passed desktop, mobile and fallback modes of qa/smoke.mjs, including refund sizes, mentor earnings, rating, multi-slot publishing, self-booking prevention, theme, reset, direct links, keyboard rotation and WebGL-disabled transactions. Chrome checks covered 375, 768, 1024, 1440 and 1920px. Lint 0 errors and 7 Fast Refresh warnings. TypeScript and 33 tests passed. Vite warns about the lazy 660 KB scene chunk. No known functional blocker. Publish through Actions and rerun against public Pages, then finalize demo guide and submission.
+
+## Public verification · 14 December 2026
+
+**Deployed and checked.** [Public Pages site](https://mohdumair015.github.io/skillswap-studio/) and [successful deployment of application revision 5e5c154](https://github.com/MohdUmair015/skillswap-studio/actions/runs/49259991294). The rendered Vite entry is index-Bvt0qqjZ.js. All four Playwright modes passed independently against the public URL without authentication. An earlier long Chrome automation session closed during the run. The learner, mentor, mobile and fallback checks now run independently for repeatability. Verified the booking ID, 10 → 7, member switch, full and partial refunds, valid completion, single rating, multi-slot offer, filters, persistence, CSV download, reset, keyboard token movement, route refresh, reduced motion and a WebGL-disabled purchase. Screenshot evidence is in docs and the local art/build/prod folder. Recorded 14.4 seconds of public navigation and token rotation in art/build/SkillSwap-tour.webm.
+
+No outstanding deployment blocker. The build is static. Simultaneous tabs, accounts, external messaging and device sync are outside this demo. Hardware performance on physical phones was not tested. The demo can be aged or reset, so use a private window for a clean evaluation. No form was submitted. A separate private note is excluded from this repository.
+
+### Rebuild on this Mac
+
+Run from the repository root. The native source is generated at art/build/atlas.blend. The uncompressed meshes and preview PNGs are in that same ignored directory. Do not copy art/build into public. Source scripts and compressed exports are committed.
+
+```sh
+bun install --frozen-lockfile
+/Applications/Blender.app/Contents/MacOS/Blender -b -t 6 --python-exit-code 1 -P art/atlas.py
+sh art/pack.sh
+/Applications/Blender.app/Contents/MacOS/Blender -b -t 5 --python-exit-code 1 -P art/collections.py
+for n in code design music languages study time photo growth; do
+  /opt/homebrew/bin/cwebp -quiet -q 85 "art/build/$n.png" -o "public/atlas/$n.webp"
+done
+bun run dev --port 5174
+```
+
+In a second terminal run the following.
+
+```sh
+node art/posters.mjs
+bun run test && bun run typecheck && bun run lint && bun run build
+bunx playwright-core install ffmpeg
+node qa/record.mjs https://mohdumair015.github.io/skillswap-studio/
+```
+
+Chrome is installed at /Applications/Google Chrome.app. CI uses the checked-in GLBs and WebPs without Blender, glTF Transform or cwebp. Read README for the preview and smoke commands. On future changes regenerate the affected assets, rerun the browser modes, push without rewriting history and check the newest Pages run. See DEMO.md and REFLECTION.md for presentation notes.

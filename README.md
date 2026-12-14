@@ -1,71 +1,70 @@
-# SkillSwap
-
-**Your knowledge is your currency.**
-
-SkillSwap is a peer-to-peer student skill exchange where members teach what they know, learn what they need, and exchange time credits instead of money. Every member starts with 10 credits.
+# SkillSwap · The Living Atlas
 
 **Designed & Developed by Mohd Umair**  
 **Roll No. 2601010039**
 
-## Technology stack
+[Open SkillSwap on GitHub Pages](https://mohdumair015.github.io/skillswap-studio/) · [Exam demonstration](DEMO.md) · [AI development reflection](REFLECTION.md)
 
-- React 19 and TypeScript
-- TanStack Start / TanStack Router and Vite
-- Tailwind CSS v4 with a custom semantic design system
-- Three.js, React Three Fiber and Drei for the interactive hero
-- Motion for interface and scene-adjacent animation
-- Recharts for the wallet running-balance chart
-- Lucide React for functional icons
-- Vitest for business-rule tests
-- Browser localStorage for self-contained demo persistence
+Students exchange skills using time credits. Each member begins with 10. Try booking Python Fundamentals as Noah, then switch to Zoya to complete a teaching session. The seven demo members share one browser's records. No sign-in, payment, server, API key or 3D editor is required.
 
-## Implemented features
+![Discovery in Chrome, showing the open book above a waterfront staircase](docs/discovery.webp)
 
-- Responsive marketplace landing page with a live, pointer-responsive WebGL sculpture
-- 20 detailed fictional skill offers across eight categories and seven fictional members
-- Combined mentor/title search, category and level filters, cost/rating sorting, favourites and category-based recommendations
-- Four-stage booking flow with seven-day slot selection, credit preview and confirmation
-- Validation for self-booking, occupied/past/overlapping slots, insufficient credits and three active bookings
-- Ledger-derived credit wallet with summary values, running-balance chart, activity filters and CSV export
-- Booked, Completed and Cancelled session views plus an interactive calendar
-- Full/partial cancellation refunds, one-time ratings and live offer rating averages
-- Mentor offer creation, incoming bookings, start-time-gated completion, teaching earnings, milestones and leaderboard
-- Seven switchable demo members, persistent favourites/preferences/data, light/dark themes and confirmed demo reset
-- Reduced-motion support, keyboard-accessible dialogs, mobile navigation and a WebGL fallback
+| [Wallet](https://mohdumair015.github.io/skillswap-studio/#/wallet) | [Mentor Desk](https://mohdumair015.github.io/skillswap-studio/#/mentor) |
+| --- | --- |
+| ![Embossed SkillSwap time credit](docs/wallet.webp) | ![Studio with books and an armillary](docs/mentor.webp) |
 
-## Run locally
+[Mobile view](docs/mobile.webp) · [Catalogue](docs/catalogue.webp) · [Earlier Lovable design](docs/baseline.webp)
 
-```sh
-bun install
-bun run dev
-```
+## What you can do
 
-Run the business-rule tests:
+- Find 20 seeded skills across eight categories. Combine title or mentor search with category, level and cost or rating order. Save favourites and discover related categories.
+- Choose an open slot and preview its cost. The rules prevent self-booking, occupied or past slots, unaffordable sessions, overlapping learner sessions and a fourth active booking.
+- Review the wallet, running balance, bookings, earnings, refunds and system-wide credit breakdown. Filter the ledger or export it to CSV.
+- Use [My Sessions](https://mohdumair015.github.io/skillswap-studio/#/sessions) to inspect a calendar, cancel with a refund preview and leave one rating per completed booking.
+- Publish offers with future slots, manage incoming lessons and complete a started lesson to earn credits. See milestones and the mentor ranking.
+- Change demo member or theme, refresh to resume, or confirm Reset demo data in the avatar menu.
+
+## Architecture
+
+React 19, TypeScript, Vite, TanStack Router hash history, Tailwind CSS, Radix UI, Motion, Recharts, Three.js and Vitest. The React provider calls pure operations in src/lib/skillswap/rules.ts. Each balance is 10 plus the signed ledger. Active bookings hold credits until completion or cancellation. A late cancellation returns half rounded down, with the remainder retained in a system reserve.
+
+A persistent WebGL scene connects the four destinations. Drag the credit or focus it and use the arrow keys. Blender-authored meshes are compressed as three GLBs. Local posters preserve the visual composition without WebGL. See [implementation notes](IMPLEMENTATION.md), [design direction](DESIGN.md), [handoff and Blender commands](HANDOFF.md) and [asset credits](ASSET_CREDITS.md).
+
+## Run and verify
+
+Use Node 24 and Bun 1.4.5. The lockfile is bun.lock.
 
 ```sh
-bunx vitest run src/lib/skillswap/rules.test.ts
+bun install --frozen-lockfile
+bun run dev --port 5174
 ```
 
-No backend, account, API key or environment variable is required. Application data is stored in the current browser under `skillswap-state-v1`.
+Open [the development site](http://localhost:5174/skillswap-studio/). For the deployable application run the following commands.
 
-## Architecture overview
+```sh
+bun run test
+bun run typecheck
+bun run lint
+bun run build
+bun run preview --port 4174
+```
 
-- `src/lib/skillswap/types.ts` — shared domain models
-- `src/lib/skillswap/data.ts` — time-relative, ledger-consistent fictional seed data
-- `src/lib/skillswap/rules.ts` — central credit, booking, cancellation, completion, rating and offer rules
-- `src/lib/skillswap/store.tsx` — shared React state and localStorage persistence
-- `src/components/HeroScene.tsx` — lazy-loaded procedural 3D illustration
-- `src/routes/` — Explore, Wallet, My Sessions and Mentor Desk
+With Chrome installed, run the following from a second terminal. Pass the public site URL instead of the preview URL to repeat the checks on Pages.
 
-The wallet is never an independently mutated number: `balance = 10 + sum(member ledger entries)`. Booked credits are conceptually reserved by their booking; cancellation returns the refundable amount and the remainder is accounted for as forfeited, while only completion creates mentor earnings.
+```sh
+for mode in learner mentor mobile fallback; do
+  node qa/smoke.mjs http://localhost:4174/skillswap-studio/ art/build/qa "$mode" || exit 1
+done
+```
 
-## AI tool attribution
+The 33 automated tests passed. TypeScript and the production build passed. ESLint reported zero errors and seven Fast Refresh warnings. Vite flags the lazy Three.js bundle at about 660 KB before compression. Chrome verification used isolated contexts and desktop, tablet and mobile viewport sizes. It covered both WebGL rendering and a forced no-WebGL booking. These checks do not guarantee performance on every GPU or physical phone.
 
-The interface, procedural illustrations, 3D scene, application logic and documentation were generated with assistance from Lovable's AI development agent. No external AI APIs are called by the running application.
+## GitHub Pages
 
-## Known limitations
+The public repository uses Settings → Pages → GitHub Actions. The [workflow](.github/workflows/pages.yml) installs from the frozen lockfile, tests, type-checks, builds and deploys dist through the official Pages actions on pushes to main or manual dispatch. Vite uses /skillswap-studio/ as the base. Refreshes use hashes and need no server rewrites. Keep the Lovable synchronization instructions in AGENTS.md intact.
 
-- This is a local demonstration: data is specific to one browser and is not synchronised between devices or real users.
-- Demo members are fictional and no authentication is included, as required by the brief.
-- Seed dates are generated relative to the first initialisation or last demo reset; existing saved sessions naturally become past over time.
-- The static frontend uses TanStack Start in client-rendered mode for these four application routes.
+## Production tools and scope
+
+ChatGPT assisted with analysis and prompting. Antigravity was tried early. Lovable generated the application foundation. Codex implemented the redesign, Blender scripts, static migration, accounting improvements and tests. The reference selection and design constraints came from Mohd Umair. No AI service runs in the application.
+
+Data is fictional and local to this browser. There is no authentication, shared database, cross-tab locking or live calling. Dates age naturally. Reset restores fresh dates and clears this browser’s demo edits. If browser storage is unavailable, changes last only for the page session.
