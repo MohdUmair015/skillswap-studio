@@ -100,6 +100,4 @@ export interface OfferInput {
   slots: string[];
 }
 
-export type ActionResult<T = undefined> =
-  | { ok: true; value: T }
-  | { ok: false; message: string };
+export type ActionResult<T = undefined> = { ok: true; value: T } | { ok: false; message: string };

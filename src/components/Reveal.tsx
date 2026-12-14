@@ -1,7 +1,15 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   const reduced = useReducedMotion();
   return (
     <motion.div

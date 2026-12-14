@@ -5,7 +5,6 @@ import {
   createRootRouteWithContext,
   useRouter,
   HeadContent,
-
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { SkillSwapProvider } from "@/lib/skillswap/store";
@@ -74,10 +73,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "SkillSwap — The Living Atlas" },
-      { name: "description", content: "Exchange skills, time and curiosity with your student community on SkillSwap." },
+      {
+        name: "description",
+        content: "Exchange skills, time and curiosity with your student community on SkillSwap.",
+      },
       { name: "author", content: "Mohd Umair" },
       { property: "og:title", content: "SkillSwap — The Living Atlas" },
-      { property: "og:description", content: "A peer-to-peer student skill exchange powered by time credits." },
+      {
+        property: "og:description",
+        content: "A peer-to-peer student skill exchange powered by time credits.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -92,7 +97,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SkillSwapProvider><HeadContent/>
+      <SkillSwapProvider>
+        <HeadContent />
         <AppShell>
           <Outlet />
         </AppShell>

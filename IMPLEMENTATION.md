@@ -1,64 +1,33 @@
-# SkillSwap implementation handoff
+# Implementation
 
-## Stack and dependencies
+## Runtime
 
-React 19, TypeScript, TanStack Start/Router, Vite, Tailwind CSS v4, Motion, Three.js, `@react-three/fiber` 9, `@react-three/drei` 10, Recharts, date-fns, Lucide, Sonner and Vitest. No runtime backend or secrets are used.
+Vite builds index.html and dist/assets. The application is client-only. src/main.tsx mounts TanStack Router using createHashHistory. The router plugin generates src/routeTree.gen.ts on build. Routes split at the page boundary. The root provides shared React state, the persistent scene, navigation, notices and the footer.
 
-## Routes
-
-| Route | File | Purpose |
+| Hash | Route file | Chapter and controls |
 | --- | --- | --- |
-| `/` | `src/routes/index.tsx` | Marketplace, 3D hero, discovery, filters and recommendations |
-| `/wallet` | `src/routes/wallet.tsx` | Credit card, ledger summaries, chart, transaction filters and CSV |
-| `/sessions` | `src/routes/sessions.tsx` | Learning timeline, calendar, cancellation and rating |
-| `/mentor` | `src/routes/mentor.tsx` | Offers, incoming bookings, completion, milestones and leaderboard |
+| #/ | src/routes/index.tsx | Discovery, catalogue, combined search, filters, sorting, favourites, recommendations and booking |
+| #/wallet | src/routes/wallet.tsx | Exchange, running balance, ledger filters, credit breakdown, all-entry CSV |
+| #/sessions | src/routes/sessions.tsx | Journey, timeline, calendar, cancellation and rating |
+| #/mentor | src/routes/mentor.tsx | Atelier, publishing, incoming sessions, completions, teaching milestones and ranking |
 
-All four use `ssr: false` because their initial state is browser-persisted and time-relative. Each has route-specific head metadata. The shared shell and footer live in `src/components/AppShell.tsx` and `src/routes/__root.tsx`.
+## Integrity
 
-## Project structure and major components
+- src/lib/skillswap/types.ts defines members, offers, individual slot IDs, bookings, ledger entries, ratings and preferences. Bookings retain the cost, start, duration and both parties.
+- data.ts creates seven fictional members and 20 offers. Dates are relative to first load or confirmed reset. Historical sessions get separate slot IDs. Reset regenerates the entire demo. Old saves with mismatched seed times receive matching slots without deleting user bookings.
+- store.tsx reads skillswap-state-v1 from localStorage. A ref serializes commands before the next React commit. Switching members changes the ID in shared state. Storage failures surface a warning. There is no multi-tab locking or server synchronization.
+- rules.ts owns all scheduling and credit mutations. Bookings require a different mentor, future unoccupied slot, fewer than three active bookings, sufficient credits and no learner interval overlap. Two intervals overlap when each starts before the other ends. Adjacent lessons are allowed. The UI rechecks current state and real time on confirm. Creation requires a valid category, level, 30 or 60 minutes, integer cost 1–5, and distinct future slots within 168 hours.
+- getBalance derives 10 plus signed entries. A booking debits the learner immediately. Only its mentor can complete a Booked session once the scheduled start is reached. That action credits the original cost. A cancellation releases occupancy, records even a zero refund and returns all credits at least two hours before start. Otherwise the refund is half rounded down. A learner can rate a completed booking once with a whole number from 1 to 5.
+- creditTotals adds wallets, original costs of Booked sessions and cancelled costs less actual refunds. The last term is a system reserve, a project decision because the brief does not assign a recipient. The Wallet disclosure shows the resulting total versus issuance. Charts and CSV use actual transactions. Only newly appended nonzero transactions trigger transfer animations. Recommendations use booking categories and rank by community ratings.
 
-- `src/lib/skillswap/types.ts`: `Member`, `SkillOffer`, `TimeSlot`, `Booking`, `LedgerEntry`, `Rating`, `AppState` and input/result types.
-- `src/lib/skillswap/data.ts`: seven fictional members, 20 offers and internally linked bookings, ledger entries and ratings.
-- `src/lib/skillswap/rules.ts`: pure central business operations and selectors.
-- `src/lib/skillswap/store.tsx`: context provider, member/theme/favourite preferences, actions and localStorage.
-- `src/components/HeroScene.tsx`: one lazy WebGL canvas, procedural sculpture and static fallback.
-- `src/components/CategoryArtwork.tsx`: eight original inline SVG clay-style illustrations.
-- `src/components/SkillCard.tsx`: pointer-depth offer cards and favourites.
-- `src/components/BookingDialog.tsx`: overview, time selection, credit preview and confirmed success.
-- `src/components/OfferForm.tsx`: validated offer editor and live preview.
-- `src/components/Reveal.tsx` / `Confetti.tsx`: reusable motion primitives.
+## Live scene
 
-## State and accounting
+AppShell owns HeroScene and a single lazily imported Three.js WebGLRenderer. src/atlas/world.ts maps routes to eye, focus and width tuples in landscape and portrait. Damped motion bows outward over the water. Scroll and pointer displacement leave native scrolling intact. Buttons project from the scene with Vector3.project. Wallet rotation accepts drag, touch and arrow keys. The spine, turning pages, meridian, gimbal and coin have independent pivots. Motion is computed at runtime.
 
-`SkillSwapProvider` owns the single `AppState`. UI components call context actions; those call pure rule functions and replace state only after success. State persists after each change. Reset creates fresh time-relative seed data after explicit confirmation.
+src/atlas/materials.ts uses world coordinates for plaster variation, angle-dependent pearl tint, a local PMREM studio environment for metals, sky noise and a distortion shader over a mirrored camera pass. Blender bakes contact shading into vertex colours. Shadow and reflection targets shrink on small screens. Rendering skips hidden and offscreen frames. Pixel ratio is capped and can fall to 1 after sustained slow frames. Reduced motion freezes environmental time, renders on demand and preserves manual token rotation.
 
-The authoritative wallet selector is `getBalance`: 10 plus all signed ledger rows. Booking creates a negative learner `Booking` entry. Completion creates one positive mentor `Earning` entry. Cancellation creates one `Refund` entry (including a zero-credit record when the floor of half is zero). The forfeited portion is displayed as entering the conceptual system reserve; it is not assigned to the mentor.
+The initial geometry budget is 1.25 MB for the coast, with a poster under 230 KB. The mint and studio load on demand. GLB decoding uses the bundled Three.js Meshopt decoder. Poster images come from the live renderer. Asset URLs use the Vite base or imports. A failed context or model load shows an explicit still view and retry action. HTML controls remain usable.
 
-Bookings preserve original start, duration and cost. Active slot occupancy is derived from Booked bookings, so cancellation frees a slot without duplicating slot status. Ratings are separate records keyed by booking and offer.
+## Checks and limits
 
-## Seed scenarios
-
-The seed includes Noah with 10 untouched credits; Sofia with a ledger-explained zero balance; Maya with three active bookings, completed/rated/unrated sessions, a refund and teaching earnings; an occupied Digital Illustration offer; Zoya's near-term and completion-ready sessions; and completed teaching records for the leaderboard.
-
-## 3D scene and motion
-
-The hero uses a single R3F canvas with procedural bevelled/curved geometry, matte and metallic materials, directional/rim lighting, local Drei `Lightformer` environment lighting and contact shadows. One scene frame loop coordinates pointer damping, camera parallax, entrance scales, independent object floats and orbital movement. DPR is capped at 1.5, the scene pauses offscreen, reduced motion renders a static frame, and an error boundary supplies the static exchange illustration.
-
-Motion handles route UI entrances, intersection reveals, list layout changes, navigation indicators, dialogs, favourites, counters, rating stars and restrained celebrations. CSS implements the wallet-card perspective and reduced-motion overrides.
-
-## Tests
-
-`src/lib/skillswap/rules.test.ts` covers starting balances, seed reconciliation, deductions, occupied/past/self/overlap/fourth-booking rejection, insufficient credits, all three stated refund examples, slot release, completion permissions/timing/duplicates, rating constraints and offer validation.
-
-## Remaining incomplete functionality
-
-No mandatory brief module is intentionally stubbed. Real multi-user synchronisation, authentication, remote notifications and video calls are outside the requested local-demo architecture.
-
-## Known limitations
-
-- Persistence is browser-local; clearing site data removes demo progress.
-- No cross-device state or real mentor/learner messaging exists.
-- Previously persisted seed slots age naturally and can become past; Reset Demo regenerates relative availability.
-- GPU frame rate and real-device graphics drivers cannot be guaranteed by software-rendered sandbox verification.
-
-See HANDOFF.md for the migration log and original renderer diagnosis.
+See README for commands. The Vitest suites cover routing, domain boundaries and state remounts. qa/smoke.mjs exercises the production UI in isolated Chrome contexts including disabled WebGL. qa/record.mjs captures real navigation. Artificial dates are supplied only to pure functions in tests. Saved availability ages in real time. No sign-in, video service, remote database or server is involved.

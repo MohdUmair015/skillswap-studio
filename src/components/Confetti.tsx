@@ -1,8 +1,14 @@
 import { motion, useReducedMotion } from "motion/react";
 
 const PIECES: Array<[number, number, string]> = [
-  [-90, -80, "#d99169"], [-55, -120, "#ffbd91"], [-20, -95, "#beb6f4"], [30, -120, "#d99169"],
-  [75, -85, "#ffbd91"], [100, -35, "#beb6f4"], [-105, -25, "#beb6f4"], [50, -65, "#653844"],
+  [-90, -80, "#d99169"],
+  [-55, -120, "#ffbd91"],
+  [-20, -95, "#beb6f4"],
+  [30, -120, "#d99169"],
+  [75, -85, "#ffbd91"],
+  [100, -35, "#beb6f4"],
+  [-105, -25, "#beb6f4"],
+  [50, -65, "#653844"],
 ];
 
 export function Confetti() {
