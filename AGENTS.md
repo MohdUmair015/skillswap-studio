@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SkillSwap architecture
+
+- Keep all credit and scheduling mutations in `src/lib/skillswap/rules.ts`; the React store calls these pure operations so wallet, sessions and mentor views cannot diverge.
+- The four application routes use client rendering because initial data is time-relative and persisted in browser localStorage; no backend or authentication is part of this demo.
+- The lazy R3F hero exposes `data-scene-ready="true"` on its wrapper after the first rendered frame for browser verification.
