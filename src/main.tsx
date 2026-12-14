@@ -1,3 +1,4 @@
+import "@fontsource-variable/manrope";import "@fontsource/bodoni-moda/latin-400-italic.css";
 import {createRoot} from "react-dom/client";
 import {RouterProvider} from "@tanstack/react-router";
 import {getRouter} from "./router";

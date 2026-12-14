@@ -97,7 +97,7 @@ def facade(y,edges,h,t,m):
         last=x+r
     box(((last+edges[-1])/2,y,(h-2)/2),(edges[-1]-last,t,h+2),m,0)
 group('Gallery')
-facade(5,[-37,(-20,4,6),(-11,1.15,5), (5.35,4.9,5.75),(13,1.5,5.5),(19.5,2.4,6),(25,2.4,6),38],16,1.45,rose)
+facade(5,[-37,(-20,4,6),(-11.8,1.15,5), (5.35,4.9,5.75),(13,1.5,5.5),(19.5,2.4,6),(25,2.4,6),38],16,1.45,rose)
 facade(14,[-38,(-22,2.5,5),(-15.5,2.5,5),(-9,2.5,5),(-2.5,2.5,5),(4,2.5,5),(10.5,2.5,5),(17,2.5,5),(23.5,2.5,5),36],8.4,1,stone)
 # Interrupt far arcade to open a sightline to the mountains
 for o in list(parent.children):
@@ -193,8 +193,8 @@ ring((0,0,0),3.36,.009,gold)
 for a,r in [(.65,.14),(1.27,.06),(2.45,.19),(3.33,.08),(5.3,.1)]:
     orb((3.29*cos(a),3.29*sin(a),0),r,gold)
 group('Pearls')
-orb((4.17,.52,6.17),.64,pearl,64)
-orb((6.91,-1.36,2.12),.89,pearl,48)
-orb((.69,-1.01,1.46),.46,gold)
+orb((4.12,.52,6.39),.64,pearl,64)
+orb((6.62,-1.24,2.42),.89,pearl,48)
+orb((.82,-.92,1.81),.46,gold)
 exec((out.parent/"objects.py").read_text())
 exec((out.parent/"finish.py").read_text())

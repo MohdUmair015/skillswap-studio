@@ -47,7 +47,7 @@ function MentorPage() {
   const [now, setNow] = useState(() => new Date());
   const [earned, setEarned] = useState<number | null>(null);
   const [error, setError] = useState("");
-  useEffect(() => { const timer = window.setInterval(() => setNow(new Date()), 60_000); return () => window.clearInterval(timer); }, []);
+  useEffect(() => { const timer = window.setInterval(() => setNow(new Date()), 5_000); return () => window.clearInterval(timer); }, []);
   const member = getMember(state, state.currentMemberId);
   const offers = state.offers.filter((offer) => offer.mentorId === state.currentMemberId);
   const incoming = useMemo(() => state.bookings.filter((booking) => booking.mentorId === state.currentMemberId).sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime()), [state]);
@@ -66,14 +66,12 @@ function MentorPage() {
 
   return <div className="mx-auto max-w-[1360px] px-5 py-10 sm:px-8 lg:px-10 lg:py-14">
     <AnimatePresence>{earned !== null && <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="fixed left-1/2 top-24 z-50 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-lime bg-dark-forest px-5 py-4 text-cream shadow-2xl"><Confetti /><CreditToken className="size-7 text-lime" /><div><p className="text-xs font-bold">+{earned} credits earned</p><p className="mt-1 text-[10px] text-cream/60">Your teaching made an exchange possible.</p></div></motion.div>}</AnimatePresence>
-    <Reveal><div className="relative overflow-hidden rounded-[28px] bg-dark-forest text-cream"><div className="paper-grid absolute inset-0 opacity-10" /><div className="relative grid gap-6 p-7 sm:p-10 lg:grid-cols-[1.15fr_.85fr] lg:items-center"><div><p className="text-[11px] font-bold uppercase tracking-[0.16em] text-lime">Mentor Desk</p><h1 className="mt-4 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.06em] sm:text-5xl">What you know<br />can move someone.</h1><p className="mt-5 max-w-lg text-sm leading-7 text-cream/65">Welcome back{member ? `, ${member.name.split(" ")[0]}` : ""}. Turn your experience into a useful session, meet your learners and earn credits by showing up.</p><button onClick={() => setFormOpen(true)} className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-lime px-5 text-xs font-bold text-forest transition-transform hover:-translate-y-0.5"><Plus className="size-4" />Create a skill offer</button></div><div className="relative mx-auto h-56 w-full max-w-sm"><div className="absolute inset-4 rounded-full border border-cream/10" /><div className="absolute inset-10 rounded-full border border-dashed border-lime/25" /><div className="relative h-full animate-float-slow"><CategoryArtwork category={offers[0]?.category ?? "Personal Growth"} /></div><span className="absolute bottom-3 right-0 rounded-xl border border-cream/15 bg-cream/10 px-3 py-2 text-[10px] font-semibold backdrop-blur-md">Teach. Complete. Earn.</span></div></div></div></Reveal>
-
-    <Reveal className="mt-6"><div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[
+    <div className="statistics">{[
       { label: "Skills offered", value: offers.length, note: "Live in the marketplace", icon: BookOpen, bg: "bg-lavender/25" },
       { label: "Incoming bookings", value: activeIncoming, note: "Active learning sessions", icon: Users, bg: "bg-peach/25" },
       { label: "Completed teaching", value: completed, note: "Sessions completed", icon: CircleCheck, bg: "bg-sage/30" },
       { label: "Teaching earnings", value: teachingCredits, note: "Credits from completions", icon: Coins, bg: "bg-lime/25" },
-    ].map((item) => { const Icon = item.icon; return <div key={item.label} className="rounded-2xl border border-border bg-card p-5"><span className={cn("grid size-9 place-items-center rounded-xl", item.bg)}><Icon className="size-4" /></span><p className="mt-5 font-display text-3xl font-semibold tracking-[-0.05em]">{item.value}</p><p className="mt-1 text-xs font-bold">{item.label}</p><p className="mt-1 text-[10px] text-muted-foreground">{item.note}</p></div>; })}</div></Reveal>
+    ].map((item) => { const Icon = item.icon; return <div key={item.label} className="rounded-2xl border border-border bg-card p-5"><span className={cn("grid size-9 place-items-center rounded-xl", item.bg)}><Icon className="size-4" /></span><p className="mt-5 font-display text-3xl font-semibold tracking-[-0.05em]">{item.value}</p><p className="mt-1 text-xs font-bold">{item.label}</p><p className="mt-1 text-[10px] text-muted-foreground">{item.note}</p></div>; })}</div>
 
     <div className="mt-12 grid gap-10 xl:grid-cols-[1.45fr_.75fr]">
       <div>

@@ -28,7 +28,7 @@ export function BookingDialog({ offer, onClose }: { offer: SkillOffer | null; on
     }
   }, [offer]);
 
-  const days = useMemo(() => Array.from({ length: 7 }, (_, index) => addDays(now, index)), [now]);
+  const days = useMemo(() => Array.from({ length: 8 }, (_, index) => addDays(now, index)), [now]);
   if (!offer) return null;
   const mentor = getMember(state, offer.mentorId);
   const learner = getMember(state, state.currentMemberId);
@@ -49,11 +49,11 @@ export function BookingDialog({ offer, onClose }: { offer: SkillOffer | null; on
 
   return (
     <Dialog open={Boolean(offer)} onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent className="max-h-[92vh] w-[calc(100%-24px)] max-w-[650px] overflow-y-auto rounded-[26px] border-border bg-card p-0 text-card-foreground shadow-2xl sm:rounded-[30px]">
+      <DialogContent className="grid-cols-1 max-h-[92vh] w-[calc(100%-24px)] max-w-[650px] overflow-y-auto rounded-[26px] border-border bg-card p-0 text-card-foreground shadow-2xl sm:rounded-[30px]">
         <div className="relative overflow-hidden border-b border-border bg-secondary px-6 py-5 sm:px-8">
           {stage === 4 && <Confetti />}
-          <DialogTitle className="pr-8 font-display text-xl font-semibold tracking-[-0.035em]">{stage === 4 ? "Your next chapter is booked" : "Make time for something new"}</DialogTitle>
-          <DialogDescription className="mt-1.5 text-xs leading-5">{stage === 4 ? "The credits are reserved and your mentor is expecting you." : "A simple exchange. A real skill. One session at a time."}</DialogDescription>
+          <DialogTitle className="pr-8 font-display text-xl font-semibold tracking-[-0.035em]">{stage === 4 ? "Session booked" : "Book a session"}</DialogTitle>
+          <DialogDescription className="mt-1.5 text-xs leading-5">{stage === 4 ? "The credits are reserved and your mentor is expecting you." : "Choose a slot and review your credits before booking."}</DialogDescription>
           {stage < 4 && <div className="mt-5 flex items-center gap-2" aria-label={`Booking step ${stage} of 3`}>{[1, 2, 3].map((step) => <div key={step} className="flex items-center gap-2"><span className={cn("grid size-6 place-items-center rounded-full text-[10px] font-bold transition-colors", step <= stage ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>{step < stage ? <Check className="size-3" /> : step}</span>{step < 3 && <span className={cn("h-px w-7 sm:w-12", step < stage ? "bg-primary" : "bg-border")} />}</div>)}<span className="ml-2 text-[10px] font-semibold text-muted-foreground">{["Overview", "Choose a time", "Credit preview"][stage - 1]}</span></div>}
         </div>
 
@@ -66,15 +66,15 @@ export function BookingDialog({ offer, onClose }: { offer: SkillOffer | null; on
               </div>
               <div className="mt-6 flex items-center gap-3 rounded-2xl border border-border p-4">{mentor && <Avatar member={mentor} size="lg" />}<div className="min-w-0 flex-1"><p className="text-sm font-bold">{mentor?.name}</p><p className="mt-1 text-[11px] text-muted-foreground">{mentor?.role}</p></div><div className="text-right text-xs font-semibold"><p className="inline-flex items-center gap-1"><Star className="size-3.5 fill-lime" />{rating.average?.toFixed(1) ?? "New"}</p><p className="mt-1 text-muted-foreground">{offer.duration} minutes</p></div></div>
               {own && <p role="alert" className="mt-5 rounded-xl bg-peach/25 p-4 text-xs font-semibold leading-5">This is your own offer. Switch members or explore another skill to book a learning session.</p>}
-              {!own && futureOpenSlots.length === 0 && <p role="alert" className="mt-5 rounded-xl bg-peach/25 p-4 text-xs font-semibold leading-5">All current slots are occupied or have passed. Check back when {mentor?.name} adds new availability.</p>}
-              <div className="mt-7 flex items-center justify-between gap-4"><span className="flex items-center gap-2 font-display text-xl font-bold"><CreditToken className="size-6 text-lime" />{offer.cost} credits</span><button disabled={own || futureOpenSlots.length === 0} onClick={() => setStage(2)} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 text-xs font-bold text-primary-foreground transition-colors hover:bg-lime hover:text-forest disabled:opacity-45">Choose a time <ArrowRight className="size-4" /></button></div>
+              {!own && futureOpenSlots.length === 0 && <p role="alert" className="mt-5 rounded-xl bg-peach/25 p-4 text-xs font-semibold leading-5">Fully Booked. All slots are occupied or in the past.</p>}
+              <div className="mt-7 flex items-center justify-between gap-4"><span className="flex items-center gap-2 font-display text-xl font-bold"><CreditToken className="size-6 text-lime" />{offer.cost} credits</span><button disabled={own || futureOpenSlots.length === 0} onClick={() => {setSelectedDay(Math.max(0,days.findIndex(day=>futureOpenSlots.some(slot=>isSameDay(new Date(slot.start),day)))));setStage(2)}} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 text-xs font-bold text-primary-foreground transition-colors hover:bg-lime hover:text-forest disabled:opacity-45">Choose a time <ArrowRight className="size-4" /></button></div>
             </>}
 
             {stage === 2 && <>
-              <div className="flex items-center gap-2 text-xs font-bold"><CalendarDays className="size-4" />Next seven days</div>
-              <div className="no-scrollbar -mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-2">{days.map((day, index) => {
+              <div className="flex items-center gap-2 text-xs font-bold"><CalendarDays className="size-4" />Today and the next seven days</div>
+              <div className="mt-4 grid grid-cols-4 sm:grid-cols-8 gap-1.5">{days.map((day, index) => {
                 const count = offer.slots.filter((slot) => isSameDay(new Date(slot.start), day) && new Date(slot.start) > now && !isSlotOccupied(state, slot.id)).length;
-                return <button key={day.toISOString()} onClick={() => { setSelectedDay(index); setSlotId(null); setError(""); }} className={cn("relative min-w-[72px] flex-1 rounded-xl border px-2 py-3 text-center transition-colors", selectedDay === index ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:border-primary")}><span className="block text-[10px] opacity-70">{format(day, "EEE")}</span><span className="mt-1 block font-display text-xl font-bold">{format(day, "d")}</span><span className="mt-1 block text-[9px] font-semibold">{count ? `${count} open` : "—"}</span></button>;
+                return <button key={day.toISOString()} onClick={() => { setSelectedDay(index); setSlotId(null); setError(""); }} className={cn("relative min-w-0 rounded-xl border px-1 py-2 text-center transition-colors", selectedDay === index ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:border-primary")}><span className="block text-[10px] opacity-70">{format(day, "EEE")}</span><span className="mt-1 block font-display text-xl font-bold">{format(day, "d")}</span><span className="mt-1 block text-[10px] font-semibold">{count ? `${count} open` : offer.slots.some(slot=>isSameDay(new Date(slot.start),day))?"Full":"—"}</span></button>;
               })}</div>
               <div className="mt-6 min-h-32"><p className="text-xs font-bold">Available times · {format(days[selectedDay] ?? now, "EEEE, MMM d")}</p>
                 {daySlots.length ? <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">{daySlots.map((slot) => {
@@ -90,14 +90,10 @@ export function BookingDialog({ offer, onClose }: { offer: SkillOffer | null; on
 
             {stage === 3 && selectedSlot && <>
               <div className="rounded-2xl border border-border bg-secondary p-5"><div className="flex items-center justify-between gap-4"><div><p className="text-[11px] font-semibold text-muted-foreground">You are booking</p><p className="mt-1 font-display text-lg font-bold">{offer.title}</p><p className="mt-1 text-xs text-muted-foreground">{format(new Date(selectedSlot.start), "EEE, MMM d · h:mm a")}</p></div>{mentor && <Avatar member={mentor} />}</div></div>
-              <div className="my-7 flex items-center justify-center gap-5 sm:gap-9">
-                <div className="text-center">{learner && <Avatar member={learner} size="lg" className="mx-auto" />}<p className="mt-2 text-[10px] font-semibold">You</p></div>
-                <div className="relative flex-1"><div className="h-px bg-border" />{[0, 1, 2].map((item) => <motion.span key={item} className="absolute top-1/2 -translate-y-1/2" animate={{ left: ["0%", "85%"], opacity: [0, 1, 0] }} transition={{ duration: 1.5, repeat: Infinity, delay: item * 0.45 }}><CreditToken className="size-5 text-lime" /></motion.span>)}</div>
-                <div className="text-center">{mentor && <Avatar member={mentor} size="lg" className="mx-auto" />}<p className="mt-2 text-[10px] font-semibold">Reserved</p></div>
-              </div>
+
               <div className="space-y-3 rounded-2xl border border-border p-5 text-xs"><div className="flex justify-between text-muted-foreground"><span>Current wallet balance</span><span className="font-bold text-foreground">{balance} credits</span></div><div className="flex justify-between text-muted-foreground"><span>Session cost</span><span className="font-bold text-destructive">− {offer.cost} credits</span></div><div className="flex justify-between border-t border-border pt-3 text-sm"><span className="font-semibold">Balance after booking</span><motion.span key={balance - offer.cost} initial={{ scale: 1.15 }} animate={{ scale: 1 }} className={cn("font-display text-lg font-bold", balance < offer.cost && "text-destructive")}>{balance - offer.cost} credits</motion.span></div></div>
               {balance < offer.cost && <p role="alert" className="mt-4 rounded-xl bg-destructive/10 p-3 text-xs font-semibold text-destructive">You need {offer.cost} credits but only have {balance}. Teach a session to earn more.</p>}
-              <div className="mt-5 flex gap-3 rounded-xl bg-secondary p-4"><ShieldCheck className="mt-0.5 size-4 shrink-0" /><p className="text-[11px] leading-5 text-muted-foreground"><span className="font-bold text-foreground">Cancellation policy:</span> full refund at least two hours before the session; otherwise 50%, rounded down. Credits are earned by the mentor only after completion.</p></div>
+              <div className="mt-5 flex gap-3 rounded-xl bg-secondary p-4"><ShieldCheck className="mt-0.5 size-4 shrink-0" /><p className="text-[11px] leading-5 text-muted-foreground"><span className="font-bold text-foreground">Cancellation policy:</span> full refund at least two hours before the session. Later cancellations return 50%, rounded down. Credits are earned by the mentor only after completion.</p></div>
               {error && <p role="alert" className="mt-4 rounded-xl bg-destructive/10 p-3 text-xs font-semibold text-destructive">{error}</p>}
               <div className="mt-6 flex justify-between gap-3"><button onClick={() => setStage(2)} className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-xs font-bold hover:bg-secondary"><ArrowLeft className="size-4" />Back</button><button onClick={confirmBooking} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 text-xs font-bold text-primary-foreground hover:bg-lime hover:text-forest">Confirm · {offer.cost} credits <Check className="size-4" /></button></div>
             </>}

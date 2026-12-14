@@ -15,6 +15,7 @@ for name,g in groups.items():
     b.context.view_layer.objects.active=objects[0]
     if len(objects)>1:b.ops.object.join()
     objects[0].name=name+"Mesh"
+exec((out.parent/"ambient.py").read_text())
 b.ops.wm.save_as_mainfile(filepath=str(out/'atlas.blend'))
 for name,parts in [('coast',['Gallery','Folio','Meridian','Pearls','Passage','Recto','Verso']),('mint',['Mint','Axis','Token']),('studio',['Desk'])]:
     b.ops.object.select_all(action='DESELECT')
@@ -22,7 +23,7 @@ for name,parts in [('coast',['Gallery','Folio','Meridian','Pearls','Passage','Re
         if any(key.startswith(p) for p in parts):
             for o in [g,*g.children]:o.select_set(True)
     if b.context.selected_objects:
-        b.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),use_selection=True,export_texcoords=False,export_animations=False,export_yup=True)
+        b.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),use_selection=True,export_vertex_color="ACTIVE",export_texcoords=False,export_animations=False,export_yup=True)
 scene.world=b.data.worlds.new("Dawn");scene.world.use_nodes=True
 scene.world.node_tree.nodes.get("Background").inputs[0].default_value=(.64,.69,1,1)
 scene.world.node_tree.nodes.get("Background").inputs[1].default_value=1.05
